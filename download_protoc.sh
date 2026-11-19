@@ -18,15 +18,15 @@ case "${PROTOC_OS}" in
     exit 1
 esac
 
-# This is for macs with M1 chips. Precompiled binaries for osx/amd64 are not available for download, so for that case
-# we download the x86_64 version instead. This will work as long as rosetta2 is installed.
-if [ "$PROTOC_OS" = "osx" ] && [ "$PROTOC_ARCH" = "arm64" ]; then
-  PROTOC_ARCH="x86_64"
-fi
+# Release assets name 64-bit ARM "aarch_64", which uname reports as "arm64"
+# (macOS) or "aarch64" (Linux).
+case "${PROTOC_ARCH}" in
+  arm64|aarch64) PROTOC_ARCH="aarch_64" ;;
+esac
 
 PROTOC="${PWD}/.tmp/protoc/bin/protoc"
 
-if [[ "$(${PROTOC} --version 2>/dev/null)" != "libprotoc 3.${PROTOC_VERSION}" ]]; then
+if [[ "$(${PROTOC} --version 2>/dev/null)" != "libprotoc ${PROTOC_VERSION}" ]]; then
   rm -rf ./.tmp/protoc
   mkdir -p .tmp/protoc
   curl -L "https://github.com/google/protobuf/releases/download/v${PROTOC_VERSION}/protoc-${PROTOC_VERSION}-${PROTOC_OS}-${PROTOC_ARCH}.zip" > .tmp/protoc/protoc.zip

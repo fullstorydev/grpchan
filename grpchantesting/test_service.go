@@ -1,6 +1,6 @@
 package grpchantesting
 
-//go:generate protoc --go_out=./ --go-grpc_out=./ --grpchan_out=legacy_stubs:./ --go_opt=paths=source_relative test.proto
+//go:generate protoc --go_out=./ --go-grpc_out=./ --grpchan_out=./ --go_opt=paths=source_relative test.proto
 
 import (
 	"context"
