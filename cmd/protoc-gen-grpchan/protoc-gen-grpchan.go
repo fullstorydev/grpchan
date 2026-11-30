@@ -203,8 +203,6 @@ func generateChanStubs(gen *protogen.Plugin, f *protogen.File, args codeGenArgs)
 			fullMethod := fmt.Sprintf("%q", fmt.Sprintf("/%s/%s", sd.Desc.FullName(), md.Desc.Name()))
 			streamClient := svcName + "_" + md.GoName + "Client"
 			streamClientImpl := lowerSvcName + md.GoName + "Client"
-			input := "*" + g.QualifiedGoIdent(md.Input.GoIdent)
-			output := "*" + g.QualifiedGoIdent(md.Output.GoIdent)
 
 			switch {
 			case md.Desc.IsStreamingClient():
@@ -220,6 +218,7 @@ func generateChanStubs(gen *protogen.Plugin, f *protogen.File, args codeGenArgs)
 				streamCount++
 			case md.Desc.IsStreamingServer():
 				// server streaming method
+				input := "*" + g.QualifiedGoIdent(md.Input.GoIdent)
 				g.P("func (c *", clientType, ") ", md.GoName, "(ctx ", context, ", in ", input, ", opts ...", callOption, ") (", streamClient, ", error) {")
 				g.P("stream, err := c.ch.NewStream(ctx, &", serviceDesc, ".Streams[", streamCount, "], ", fullMethod, ", opts...)")
 				g.P("if err != nil {")
@@ -237,6 +236,8 @@ func generateChanStubs(gen *protogen.Plugin, f *protogen.File, args codeGenArgs)
 				streamCount++
 			default:
 				// unary method
+				input := "*" + g.QualifiedGoIdent(md.Input.GoIdent)
+				output := "*" + g.QualifiedGoIdent(md.Output.GoIdent)
 				g.P("func (c *", clientType, ") ", md.GoName, "(ctx ", context, ", in ", input, ", opts ...", callOption, ") (", output, ", error) {")
 				g.P("out := new(", g.QualifiedGoIdent(md.Output.GoIdent), ")")
 				g.P("err := c.ch.Invoke(ctx, ", fullMethod, ", in, out, opts...)")
