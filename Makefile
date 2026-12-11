@@ -1,5 +1,5 @@
 export PATH := $(shell pwd)/.tmp/protoc/bin:$(PATH)
-export PROTOC_VERSION := 22.0
+export PROTOC_VERSION := 36.2
 export GOWORK=off
 
 .PHONY: ci
@@ -22,8 +22,8 @@ install:
 .PHONY: generate
 generate: .tmp/protoc/bin/protoc
 	@go install ./cmd/protoc-gen-grpchan
-	@go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.26
-	@go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.1.0
+	@go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.12
+	@go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.6.2
 	go generate ./...
 
 .PHONY: checkgenerate
